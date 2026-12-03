@@ -40,7 +40,7 @@ A personal fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) 
 | `/jstack:godeep <feature>` | Large features that need an ADR. Grills you first and waits for your go-ahead before any code. |
 | `/jstack:help <question>` | Picks the skill or playbook for a task and hands back a prompt. |
 
-Replies come in plain Portuguese. Skill files, code, commits, and PRs stay in English.
+Replies come in the language you write in. Skill files, code, commits, and PRs stay in English.
 
 > [!WARNING]
 > Commit, push, PR, and deploy happen only when you ask for them. Every playbook ends at a verified working tree with a proposed commit split.
@@ -66,8 +66,7 @@ Replies come in plain Portuguese. Skill files, code, commits, and PRs stay in En
 | Review panel | Fable, Opus, Gemini | Fable, Opus, Codex `gpt-6.2-sol` |
 | Review | `interrogate` | `code-review` and `interrogate` in one table |
 | UI work | Prototype playbook | At least 3 options in the real app, opened in your browser, deleted after you pick |
-| Parity with another app | Pixel diff for migrations | Reference parity: "same as" means every difference is a defect |
-| Replies | English | Plain Portuguese |
+| Matching another app | Visual parity (pixel diff for migrations) | Visual parity, plus Reference parity: ask for "same as &lt;app&gt;" and every difference from it is a bug to fix |
 
 New playbooks: UI prototype round, UI change, Reference parity, Review. Removed: `make-bot-ui`, `statechart`, the formal verification skills, `ketchup-video`, the Eval and Worktree cleanup playbooks, and the Cursor guide.
 
