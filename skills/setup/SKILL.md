@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Write `~/.claude/rules/jstack-models.md`. Claude Code loads every `.md` in `~/.claude/rules/` into each new session, so every jstack skill sees the role lines.
 
+Workplace details (repo nicknames for Reference parity, the design system for UI work) live in `~/.claude/rules/jstack-local.md`, which the user owns and this skill never writes. When it is missing, say the parity and UI playbooks will ask for those details.
+
 Reply to the user in the language of their message.
 
 ## Steps
