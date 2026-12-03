@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="jstack">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.55" stop-color="#db2777"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#db2777" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#db2777" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#eaeef2"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="#ffffff"/>
+  <rect width="1280" height="320" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#g)"/>
+  <rect x="0" y="314" width="1280" height="6" fill="url(#g)"/>
+  <text x="640" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="112" font-weight="700" fill="url(#g)" letter-spacing="6">jstack</text>
+  <text x="640" y="228" text-anchor="middle" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" fill="#1f2328">pstack's rigor, shaped to João's workflow</text>
+  <text x="640" y="272" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#59636e">/jstack:go  ·  /jstack:godeep  ·  Claude Code</text>
+</svg>
