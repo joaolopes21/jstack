@@ -27,14 +27,12 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/jstack:go prototype a few options for <feature>. take screenshots or videos for me to compare.`
 - `/jstack:go we need <feature>. /jstack:architect it first, and answer open questions with prototypes. let me review before proceeding.`
 - `/jstack:go write a tutorial for how i would use <new package> first. then /jstack:teach me why it beats the current one.`
-- `ask /jstack:arena for a second opinion on this thread and our approach.`
 - `/jstack:go turn this design into a plan. small verifiable PRs, each with its own verification steps.`
 - `/jstack:go plan the migration of <library> to <target>. small verifiable PRs. the result must match the original exactly, bugs included.`
 
 ## Review and ship
 
 - `/jstack:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
-- `/jstack:swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/jstack:go open the pr. small ordered commits, evidence in the description.`
 - `/jstack:go babysit this pr. get it green.` For status only: `/jstack:go check on pr <number>. anything outstanding?`
 - `/jstack:go land the stack.`

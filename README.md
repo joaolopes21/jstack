@@ -3,7 +3,7 @@
 <p align="center">
   <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-622106?style=flat-square">
   <img alt="version: 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0135b1?style=flat-square">
-  <img alt="skills: 55" src="https://img.shields.io/badge/skills-55-3c9a3c?style=flat-square">
+  <img alt="skills: 52" src="https://img.shields.io/badge/skills-52-3c9a3c?style=flat-square">
   <img alt="playbooks: 24" src="https://img.shields.io/badge/playbooks-24-e0301e?style=flat-square">
   <img alt="principles: 24" src="https://img.shields.io/badge/principles-24-622106?style=flat-square">
 </p>
@@ -68,7 +68,7 @@ Replies come in the language you write in. Skill files, code, commits, and PRs s
 | UI work | Prototype playbook | At least 3 options in the real app, opened in your browser, deleted after you pick |
 | Matching another app | Visual parity (pixel diff for migrations) | Visual parity, plus Reference parity: ask for "same as &lt;app&gt;" and every difference from it is a bug to fix |
 
-New playbooks: UI prototype round, UI change, Reference parity, Review. Removed: `make-bot-ui`, `statechart`, the formal verification skills, `ketchup-video`, the Eval and Worktree cleanup playbooks, and the Cursor guide.
+New playbooks: UI prototype round, UI change, Reference parity, Review. Removed: `make-bot-ui`, `statechart`, the formal verification skills, `ketchup-video`, `swarm`, `arena`, `figure-it-out`, the Eval and Worktree cleanup playbooks, and the Cursor guide.
 
 ## License
 

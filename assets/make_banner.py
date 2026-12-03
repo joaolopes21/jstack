@@ -133,7 +133,7 @@ def build():
 <path d="M1016 266 h244 a8 8 0 0 1 8 8 v28 a8 8 0 0 1 -8 8 h-42 l-10 14 l-4 -14 h-180 a8 8 0 0 1 -8 -8 v-28 a8 8 0 0 1 8 -8z" fill="#ffffe1" stroke="#000" stroke-width="1"/>
 <circle cx="1034" cy="288" r="9" fill="#2b6fd6"/>
 <text x="1034" y="293" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" font-style="italic" fill="{WHITE}">i</text>
-<text x="1052" y="293" font-family="{UI}" font-size="13" fill="{INK}">55 skills, 24 playbooks loaded</text>'''
+<text x="1052" y="293" font-family="{UI}" font-size="13" fill="{INK}">52 skills, 24 playbooks loaded</text>'''
 
 
     rnd = random.Random(4)

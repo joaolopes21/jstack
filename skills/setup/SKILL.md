@@ -34,7 +34,7 @@ Start from the defaults below. When the rule already exists, read it and keep ev
 
 ### 4. Confirm
 
-Show every role with its value, and mark any value not detected in step 1 or 2. Ask with `AskUserQuestion` whether to accept the table or change roles. A panel role (`arena runners`, `interrogate reviewers`) runs one seat per entry, so the list length is the seat count. `arena cross-judge pool` is tried in order, and its judge must come from a vendor other than the session model's, so a Codex entry goes first.
+Show every role with its value, and mark any value not detected in step 1 or 2. Ask with `AskUserQuestion` whether to accept the table or change roles. The panel role `interrogate reviewers` runs one seat per entry, so the list length is the seat count.
 
 ### 5. Write the rule
 
@@ -48,9 +48,7 @@ bug-fix: opus high
 perf-issue: opus high
 hillclimb: opus high
 judgment and prose: opus high
-arena runners: fable high, opus high, codex gpt-6.2-sol high
-arena cross-judge pool: codex gpt-6.2-sol high, opus high
-swarm workers: opus high
+helpers: opus high
 interrogate reviewers: fable high, opus high, codex gpt-6.2-sol high
 ```
 

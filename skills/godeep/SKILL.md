@@ -15,6 +15,6 @@ Read [`../go/SKILL.md`](../go/SKILL.md) in full and follow it, with one change: 
    - A question that needs a long explanation or code to compare carries it in each option's `preview` field.
 2. **Write as decisions settle.** Follow `domain-modeling` for where files go: the ADR in `docs/adr/`, the glossary in `CONTEXT.md`, each created only when there is something to write. Write both in English. Terms the UI shows in another language stay in that language inside the English text.
 3. **Stop when the frontier is empty.** Every branch of the design tree visited, nothing silently assumed.
-4. **Hand back and wait.** Show a summary of every decision, the ADR and `CONTEXT.md` paths, and the playbook you will run (usually **Feature**, or **figure-it-out** for work that spans phases). Wait for the user's go-ahead in any words ("go ahead", "pode implementar"). Answers to the summary that change a decision go back to step 1.
+4. **Hand back and wait.** Show a summary of every decision, the ADR and `CONTEXT.md` paths, and the playbook you will run (usually **Feature**, or **Multi-phase plan** for work that spans phases). Wait for the user's go-ahead in any words ("go ahead", "pode implementar"). Answers to the summary that change a decision go back to step 1.
 
 After the go-ahead, continue with go's Non-negotiables and the matched playbook. The ADR is the spec. A decision that turns out wrong during the build goes back to the user, and the ADR changes before the code does.

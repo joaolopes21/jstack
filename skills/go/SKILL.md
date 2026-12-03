@@ -23,7 +23,7 @@ The Principles section below grounds every trigger. Cite only principles whose l
 - Open each subagent brief and final report with the goal and the smallest change that meets it.
 - Starting any agent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `go-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Code → name the data shape first. Across a function boundary → **architect**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → the `deslop` skill. Before review → **no-comments**.
 - Proving UI or CLI behavior → the `control-ui` or `control-cli` skill. For UI, the Playwright MCP tools (`mcp__playwright__*`) drive the browser.
@@ -102,9 +102,9 @@ Commit messages follow the `git-commit-convention` skill. A PR on either forge u
 
 ## Subagents
 
-**Delegate.** Use `subagent_type: "jstack:go-agent"` for any subagent you spawn inside a playbook step. The chat that receives `/jstack:go` runs the playbook and owns the todo list. Routed skills (`interrogate`, `swarm`, `arena`) set their own `subagent_type`. Respect it.
+**Delegate.** Use `subagent_type: "jstack:go-agent"` for any subagent you spawn inside a playbook step. The chat that receives `/jstack:go` runs the playbook and owns the todo list. Routed skills such as `interrogate` set their own `subagent_type`. Respect it.
 
-**Models.** `~/.claude/rules/jstack-models.md` sets the model per role and loads into every session. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`. Trivial mechanical edits and verification read `swarm workers`. A role with no line uses `opus high`. Map each value to the `Agent` call:
+**Models.** `~/.claude/rules/jstack-models.md` sets the model per role and loads into every session. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`. Trivial mechanical edits and verification read `helpers`. A role with no line uses `opus high`. Map each value to the `Agent` call:
 
 - `<model> <effort>`, such as `opus high` → pass `model` and `effort`.
 - `inherit-parent` → omit `model`, spawn `general-purpose`.
@@ -130,6 +130,6 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todo list first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todo list first. Work that spans phases runs **Multi-phase plan**, and unattended work runs **Autonomous run**. When no playbook fits, follow the closest one and say which steps you adapted.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, UI prototype round, UI change, Reference parity, Review, Visual parity, Authoring a skill, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Opening a PR.

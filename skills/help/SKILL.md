@@ -34,8 +34,6 @@ Name a skill directly only when the user wants more or less than the playbook gi
 | Catch up on this chat since their last message | `/jstack:ketchup` |
 | Know what a small diff could break outside itself | `/jstack:blast-radius` |
 | Settle types and module shape before code | `/jstack:architect` |
-| Get several attempts at one brief, merged into the best | `/jstack:arena` |
-| Run parallel checks over slices, or race workers | `/jstack:swarm` |
 | Have different models try to break a diff | `/jstack:interrogate` |
 | Fix a bug test-first | `/jstack:tdd` |
 | Apply TypeScript rules | `/jstack:typescript-best-practices` |
@@ -46,7 +44,6 @@ Name a skill directly only when the user wants more or less than the playbook gi
 | Give agents a scripted way to drive the app | `/jstack:create-verification-skill` |
 | Bring a verification skill back in line with the app | `/jstack:maintain-verification-skill` |
 | Vet a performance number | `/jstack:benchmark-checklist` |
-| Run a large change to review after stepping away | `/jstack:figure-it-out` |
 | Keep a decision log during a run | `/jstack:show-me-your-work` |
 | Check the CLIs and set the model per role | `/jstack:setup` |
 | Turn what a finished task taught into skill edits | `/jstack:reflect` |
@@ -56,7 +53,6 @@ Name a skill directly only when the user wants more or less than the playbook gi
 Close calls:
 
 - `how` explains what the code does. `why` explains the reasons. `teach` runs one or both and explains the result plainly.
-- `arena` gives every worker the same brief and merges the best parts. `swarm` splits work into slices or a race and returns one report.
 - A review inside `/jstack:go` runs the user's `code-review` skill and `interrogate` together and returns one table. `interrogate` alone runs only the adversaries.
 - `recall` rebuilds context across recent chats. `ketchup` covers only this chat.
 
