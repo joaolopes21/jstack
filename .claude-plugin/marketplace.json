@@ -1,0 +1,13 @@
+{
+  "name": "jstack",
+  "owner": {
+    "name": "João Michalski"
+  },
+  "plugins": [
+    {
+      "name": "jstack",
+      "source": "./",
+      "description": "João's fork of pstack for Claude Code."
+    }
+  ]
+}
