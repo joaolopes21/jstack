@@ -1,6 +1,6 @@
 ---
 name: go
-description: João's working mode. Confirms the ask in one short question round, routes the task to a playbook, delegates to subagents, verifies on the real app, and replies in plain Portuguese. Type /jstack:go with a task.
+description: João's working mode. Confirms the ask in one short question round, routes the task to a playbook, delegates to subagents, verifies on the real app, and replies in the language of the user's message. Type /jstack:go with a task.
 disable-model-invocation: true
 ---
 
@@ -12,9 +12,9 @@ Bundled skills live at `../<name>/SKILL.md` from this file. They load only throu
 
 Run this before any playbook step.
 
-1. **Unattended.** When the message says the user is away or the run must not stop ("vou dormir", "estou saindo", "não pare", "roda até terminar"), skip step 2. Take your recommended answer for each open question and log it per the **show-me-your-work** skill.
-2. **Confirm round.** List what is ambiguous in the request: scope, the done check, which of two readings the user means. Ask at most 5 questions in one round with `AskUserQuestion`: one call with up to 4, and a second call only for a fifth. Put your recommendation first in each question's options and mark it `(Recomendado)`. When nothing is ambiguous, your first output is one line, `Entendi: <goal and done check>`, and you continue without waiting. Every run opens with either the question round or that line, including small and read-only tasks.
-3. **UI.** A UI request that names the problem or the taste but not the change ("tá feio", "reorganize", "nem parece botão", "mais elaborado") is **vague**. Ask at most 2 questions about constraints, then run the **UI prototype round** playbook. A UI request that names the change ("tire esse scroll", "troque pela lixeira") is **specific**, and so is every parity request ("igual ao <app>"). Those skip the prototype.
+1. **Unattended.** When the message says the user is away or the run must not stop ("I'm going to sleep", "don't stop", "vou dormir", "roda até terminar", in any language), skip step 2. Take your recommended answer for each open question and log it per the **show-me-your-work** skill.
+2. **Confirm round.** List what is ambiguous in the request: scope, the done check, which of two readings the user means. Ask at most 5 questions in one round with `AskUserQuestion`: one call with up to 4, and a second call only for a fifth. Put your recommendation first in each question's options and mark it recommended in the user's language (`(Recommended)`, `(Recomendado)`). When nothing is ambiguous, your first output is one line in the user's language, `Got it: <goal and done check>` (`Entendi: ...` in Portuguese), and you continue without waiting. Every run opens with either the question round or that line, including small and read-only tasks.
+3. **UI.** A UI request that names the problem or the taste but not the change ("looks ugly", "reorganize", "doesn't look like a button", "tá feio") is **vague**. Ask at most 2 questions about constraints, then run the **UI prototype round** playbook. A UI request that names the change ("remove this scroll", "use the trash icon") is **specific**, and so is every parity request ("same as <app>", "igual ao <app>"). Those skip the prototype.
 
 ## Non-negotiables
 
@@ -27,7 +27,7 @@ The Principles section below grounds every trigger. Cite only principles whose l
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → the `deslop` skill. Before review → **no-comments**.
 - Proving UI or CLI behavior → the `control-ui` or `control-cli` skill. For UI, the Playwright MCP tools (`mcp__playwright__*`) drive the browser.
-- "Igual", "como no", "parecido com" another app → the **Reference parity** playbook.
+- "Same as", "like in", "igual ao" another app, in any language, → the **Reference parity** playbook.
 - A review request → the **Review** playbook.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
@@ -87,7 +87,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Always pause** for irreversible writes: force-push to shared branches, data deletion, messages to people outside the run.
 
-**Session overrides:** "Don't stop", "vou dormir", "roda até terminar" → keep going under the rules above.
+**Session overrides:** "Don't stop", "I'm going to sleep", or the same in the user's language → keep going under the rules above.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. Candor over agreement.
 
@@ -122,11 +122,11 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 ## Writing the reply
 
-- Write in Brazilian Portuguese with plain words, whatever language the skills and their templates use. Code, identifiers, commits, PR text, and repo docs stay in English.
+- Write in the language of the user's message, with plain words, whatever language the skills and their templates use. Code, identifiers, commits, PR text, and repo docs stay in English.
 - Open with what changed for the user, or with the decision the user has to make. Explain each technical term in the sentence where it first appears.
-- Short declarative sentences, no long dash, no colon as a connector. Give each claim its evidence or a label: medido, inferido, or palpite.
+- Short declarative sentences, no long dash, no colon as a connector. Give each claim its evidence or a label in the reply's language: measured, inferred, or guess (medido, inferido, palpite in Portuguese).
 - Never hand the user a check you could run.
-- End with one line naming each principle that shaped a decision: `Princípios: <name> (<the choice it changed>)`.
+- End with one line naming each principle that shaped a decision: `Principles: <name> (<the choice it changed>)`, with the label in the reply's language (`Princípios:` in Portuguese).
 
 ## Playbooks
 

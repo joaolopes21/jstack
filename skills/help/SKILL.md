@@ -14,7 +14,7 @@ Reply in the language of the user's message. Read the file you route to before y
 
 `/jstack:go <task>` is the default. It asks at most 5 questions to confirm the ask, matches the task to a playbook, delegates to subagents, verifies on the real app, and ends at a verified working tree. It commits, pushes, or opens a PR only when the user asks. A good prompt states the goal and how to tell it's done. [`references/prompting.md`](references/prompting.md) says what to put in, and [`references/recipes.md`](references/recipes.md) has prompts to copy.
 
-`/jstack:godeep <feature>` is for large features that need an ADR. It grills the user with the ADR and glossary written as decisions settle, waits for "pode implementar", then runs the go flow.
+`/jstack:godeep <feature>` is for large features that need an ADR. It grills the user with the ADR and glossary written as decisions settle, waits for the user's go-ahead, then runs the go flow.
 
 ## Pick a skill
 
