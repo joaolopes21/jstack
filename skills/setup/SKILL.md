@@ -43,12 +43,6 @@ Overwrite the whole file, so reruns stay idempotent. Shape, with the defaults:
 ```
 # jstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # Values: `<model> <effort>` (an Agent model), `codex <slug> <effort>` (a Codex seat, see skills/go/references/codex-seat.md), or `inherit-parent` (the session model).
-feature, refactoring: opus high
-bug-fix: opus high
-perf-issue: opus high
-hillclimb: opus high
-judgment and prose: opus high
-helpers: opus high
 interrogate reviewers: fable high, opus high, codex gpt-6.2-sol high
 ```
 

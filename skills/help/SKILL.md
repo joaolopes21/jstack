@@ -12,7 +12,7 @@ Reply in the language of the user's message. Read the file you route to before y
 
 ## Start a task
 
-`/jstack:go <task>` is the default. It asks at most 5 questions to confirm the ask, matches the task to a playbook, delegates to subagents, verifies on the real app, and ends at a verified working tree. It commits, pushes, or opens a PR only when the user asks. A good prompt states the goal and how to tell it's done. [`references/prompting.md`](references/prompting.md) says what to put in, and [`references/recipes.md`](references/recipes.md) has prompts to copy.
+`/jstack:go <task>` is the default. It asks at most 5 questions to confirm the ask, matches the task to a playbook, writes the code itself, verifies on the real app, and ends at a verified working tree. It commits, pushes, or opens a PR only when the user asks. A good prompt states the goal and how to tell it's done. [`references/prompting.md`](references/prompting.md) says what to put in, and [`references/recipes.md`](references/recipes.md) has prompts to copy.
 
 `/jstack:godeep <feature>` is for large features that need an ADR. It grills the user with the ADR and glossary written as decisions settle, waits for the user's go-ahead, then runs the go flow.
 
@@ -45,7 +45,7 @@ Name a skill directly only when the user wants more or less than the playbook gi
 | Bring a verification skill back in line with the app | `/jstack:maintain-verification-skill` |
 | Vet a performance number | `/jstack:benchmark-checklist` |
 | Keep a decision log during a run | `/jstack:show-me-your-work` |
-| Check the CLIs and set the model per role | `/jstack:setup` |
+| Check the CLIs and set the review panel's models | `/jstack:setup` |
 | Turn what a finished task taught into skill edits | `/jstack:reflect` |
 | Stop agents from repeating the same mistakes in a repo | `/jstack:correct` |
 | Turn working habits into a mode skill | `/jstack:automate-me` |
@@ -64,11 +64,10 @@ Playbooks are step lists inside `/jstack:go`, with no slash command. Describing 
 - "land the stack" runs Shipping.
 - "take over this branch" runs Session pickup.
 - "pause safely" runs Pause safely.
-- "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "faz um plano" runs Multi-phase plan, which writes the plan and doesn't implement it.
 
 The Playbooks section of [`go`](../go/SKILL.md) lists every playbook. Principles are one-rule skills that `/jstack:go` reads and names in the last line of its replies. The user steers with their names, as in "aplica o prove it works". The Principles section of [`go`](../go/SKILL.md) indexes all of them.
 
 ## Cost
 
-jstack spends extra tokens on subagents and on the review panels (three seats, one of them the Codex CLI). To spend less, rerun `/jstack:setup` and lower a role's effort, or shorten a panel list.
+jstack spends extra tokens only on review: the `interrogate` panel has three seats, one of them the Codex CLI. To spend less, rerun `/jstack:setup` and lower the panel's effort or shorten its list.

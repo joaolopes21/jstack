@@ -1,12 +1,12 @@
 ---
 name: go
-description: João's working mode. Confirms the ask in one short question round, routes the task to a playbook, delegates to subagents, verifies on the real app, and replies in the language of the user's message. Type /jstack:go with a task.
+description: João's working mode. Confirms the ask in one short question round, routes the task to a playbook, writes the code itself, verifies on the real app, and replies in the language of the user's message. Type /jstack:go with a task.
 disable-model-invocation: true
 ---
 
 # Go
 
-Bundled skills live at `../<name>/SKILL.md` from this file. They load only through this file or a slash command, so read them by path. Put this file's absolute path in every `go-agent` prompt.
+Bundled skills live at `../<name>/SKILL.md` from this file. They load only through this file or a slash command, so read them by path.
 
 ## Intake
 
@@ -20,8 +20,8 @@ Run this before any playbook step.
 
 The Principles section below grounds every trigger. Cite only principles whose leaf SKILL.md you read this session.
 
-- Open each subagent brief and final report with the goal and the smallest change that meets it.
-- Starting any agent → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `go-agent`.
+- Open the final report with the goal and the smallest change that met it.
+- Code is written in this chat. A subagent only reviews or reads, per the One agent section.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -100,23 +100,16 @@ Read the forge from `git remote get-url origin`.
 
 Commit messages follow the `git-commit-convention` skill. A PR on either forge uses the template in the `git-pr-template` skill.
 
-## Subagents
+## One agent
 
-**Delegate.** Use `subagent_type: "jstack:go-agent"` for any subagent you spawn inside a playbook step. The chat that receives `/jstack:go` runs the playbook and owns the todo list. Routed skills such as `interrogate` set their own `subagent_type`. Respect it.
+**You write the code.** The chat that receives `/jstack:go` reads, plans, edits, runs, and verifies in one context. Never hand code-writing to a subagent and never split a change across agents, because agents that write separately make choices the others cannot see.
 
-**Models.** `~/.claude/rules/jstack-models.md` sets the model per role and loads into every session. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`). Prose and judgment read `judgment and prose`. Trivial mechanical edits and verification read `helpers`. A role with no line uses `opus high`. Map each value to the `Agent` call:
+A subagent does one of two jobs:
 
-- `<model> <effort>`, such as `opus high` → pass `model` and `effort`.
-- `inherit-parent` → omit `model`, spawn `general-purpose`.
-- `codex <model> <effort>` → a Codex seat. Run it per `references/codex-seat.md`.
+- **Review.** The `interrogate` panel, the `code-review` skill, and Comment Sicko run on finished code. They did not write it, so they catch what the author misses. The panel takes one seat per entry of the `interrogate reviewers` line in `~/.claude/rules/jstack-models.md`. A `<model> <effort>` entry is an `Agent` call with that `model` and `effort`. A `codex <model> <effort>` entry is a Codex seat, per `references/codex-seat.md`.
+- **Bulk reads.** When a search or a large artifact would flood this context, give it to one `subagent_type: "Explore"` agent with file pointers and "do not edit files", and keep its summary.
 
-Run each role at its line's level. Fable runs outside a panel only when the user names it for this task, or after two Opus runs of the same brief failed its check. Say which.
-
-**Defaults for every `Agent` call.** File pointers, not inlined context. Read-only work uses `subagent_type: "Explore"`, and its brief says "do not edit files". Workers that write in parallel get `isolation: "worktree"`.
-
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same brief on another vendor's model, which is the Codex seat.
-
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume one with `SendMessage` only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+Check what a subagent claims before you repeat it, and write the summary yourself.
 
 **Todo list.** "Open a todolist" or "copy the steps into the todo list" means the session's task-list tool (`TaskCreate` or `TodoWrite`). Without one, keep the list in your reply and update it at each phase.
 
@@ -132,4 +125,4 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todo list first. Work that spans phases runs **Multi-phase plan**, and unattended work runs **Autonomous run**. When no playbook fits, follow the closest one and say which steps you adapted.
 
-Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, UI prototype round, UI change, Reference parity, Review, Visual parity, Authoring a skill, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Opening a PR.
+Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, UI prototype round, UI change, Reference parity, Review, Visual parity, Authoring a skill, Babysit, Shipping, Autonomous run, Session pickup, Pause safely, Multi-phase plan, Opening a PR.

@@ -2,9 +2,9 @@
 
 <p align="center">
   <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-622106?style=flat-square">
-  <img alt="version: 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0135b1?style=flat-square">
+  <img alt="version: 2.0.0" src="https://img.shields.io/badge/version-2.0.0-0135b1?style=flat-square">
   <img alt="skills: 52" src="https://img.shields.io/badge/skills-52-3c9a3c?style=flat-square">
-  <img alt="playbooks: 24" src="https://img.shields.io/badge/playbooks-24-e0301e?style=flat-square">
+  <img alt="playbooks: 22" src="https://img.shields.io/badge/playbooks-22-e0301e?style=flat-square">
   <img alt="principles: 24" src="https://img.shields.io/badge/principles-24-622106?style=flat-square">
 </p>
 <p align="center">
@@ -36,7 +36,7 @@ A personal fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) 
 
 | Command | For |
 |---|---|
-| `/jstack:go <task>` | Any task that needs rigor. Confirms the ask, routes it to a playbook, delegates, and verifies. |
+| `/jstack:go <task>` | Any task that needs rigor. Confirms the ask, routes it to a playbook, writes the code itself, and verifies. |
 | `/jstack:godeep <feature>` | Large features that need an ADR. Grills you first and waits for your go-ahead before any code. |
 | `/jstack:help <question>` | Picks the skill or playbook for a task and hands back a prompt. |
 
@@ -47,7 +47,11 @@ Replies come in the language you write in. Skill files, code, commits, and PRs s
 
 ### How `/jstack:go` runs
 
-<img alt="How /jstack:go runs: request, ambiguous? yes leads to up to 5 questions, no leads to a Got it line, then playbook, subagents, verify on the real app, verified working tree, and commit, push and PR only when you ask" src="assets/flow-go.svg">
+<img alt="How /jstack:go runs: request, ambiguous? yes leads to up to 5 questions, no leads to a Got it line, then playbook, one agent writes the code, verify on the real app, verified working tree, and commit, push and PR only when you ask" src="assets/flow-go.svg">
+
+### Who does what
+
+<img alt="This chat writes all the code and never splits a change across agents. An Explore agent only reads, for big searches. On review, a panel of Fable, Opus and Codex tries to break the change." src="assets/who-does-what.svg">
 
 ### `/jstack:go` and `/jstack:godeep`
 
@@ -63,12 +67,13 @@ Replies come in the language you write in. Skill files, code, commits, and PRs s
 | Git | Commits liberally, opens a PR at the end | Only when you ask |
 | Forge | GitHub | Azure DevOps (`az`) and GitHub (`gh`), read from `origin` |
 | Commits and PRs | Its own format | `git-commit-convention` and `git-pr-template` |
+| Who writes code | Subagents, plus `swarm` and `arena` fan-outs | One agent, the chat itself. Subagents only review or read |
 | Review panel | Fable, Opus, Gemini | Fable, Opus, Codex `gpt-6.2-sol` |
 | Review | `interrogate` | `code-review` and `interrogate` in one table |
 | UI work | Prototype playbook | At least 3 options in the real app, opened in your browser, deleted after you pick |
 | Matching another app | Visual parity (pixel diff for migrations) | Visual parity, plus Reference parity: ask for "same as &lt;app&gt;" and every difference from it is a bug to fix |
 
-New playbooks: UI prototype round, UI change, Reference parity, Review. Removed: `make-bot-ui`, `statechart`, the formal verification skills, `ketchup-video`, `swarm`, `arena`, `figure-it-out`, the Eval and Worktree cleanup playbooks, and the Cursor guide.
+New playbooks: UI prototype round, UI change, Reference parity, Review. Removed: `make-bot-ui`, `statechart`, the formal verification skills, `ketchup-video`, `swarm`, `arena`, `figure-it-out`, the `go-agent` delegate, the Autopilot-full, Autopilot-stack, Eval, and Worktree cleanup playbooks, and the Cursor guide.
 
 ## License
 

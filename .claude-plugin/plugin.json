@@ -1,10 +1,10 @@
 {
   "name": "jstack",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "João's fork of pstack for Claude Code: a confirm-first working mode, playbooks, principles, and review panels with a Codex seat. Azure DevOps and GitHub.",
   "author": {
     "name": "João Michalski"
   },
   "license": "MIT",
-  "keywords": ["jstack", "pstack", "workflow", "principles", "subagents"]
+  "keywords": ["jstack", "pstack", "workflow", "principles", "code-review"]
 }
